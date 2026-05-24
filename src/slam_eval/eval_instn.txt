@@ -1,0 +1,41 @@
+source environment 
+RUN SLAM
+	# For Karto 
+	roslaunch intel_dataset karto.launch
+	roslaunch intel_dataset gmapping.launch
+
+Record CPU & Memory - pidstat
+	# For Karto
+	pidstat -r -u -p $(pidof slam_karto) 1 > karto_perf.log
+
+	# For GMapping
+	pidstat -r -u -p $(pidof slam_gmapping) 1 > gmapping_perf.log
+
+Record Trajectory and TF
+	# For Karto
+	rosbag record -O karto_traj.bag /odom /tf /map
+
+	# For GMapping
+	rosbag record -O gmapping_traj.bag /odom /tf /map
+	
+Save Rviz Maps
+	# For Karto
+	rosrun map_server map_saver -f karto_map
+	# For Gmapping
+	rosrun map_server map_saver -f gmapping_map
+	
+Convert Trajectories to CSV
+	# For Karto
+	rostopic echo -b karto_traj.bag -p /odom > karto_odom.csv
+	# For Gmapping
+	rostopic echo -b gmapping_traj.bag -p /odom > gmapping_odom.csv
+	
+To Obtain Plots after getting both perf_logs(all to be in same directory)
+	python3 CPU_vs_Memory_perflog_plt.py
+	
+To Obtain Analyse after getting both perf_logs(all to be in same directory)
+	python3 analyze_perf.py 
+	
+To obatin map_metrics like Map completeness, Trajectory RMSE and Map updateRate
+	python3 map_metrics.py (directory location of the .csv file)
+	

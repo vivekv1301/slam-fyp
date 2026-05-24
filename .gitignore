@@ -1,0 +1,16 @@
+build/
+devel/
+logs/
+log/
+
+*.pyc
+__pycache__/
+
+.vscode/
+.idea/
+
+.DS_Store
+
+*.bag
+*.mp4
+*.pptx

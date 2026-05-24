@@ -1,0 +1,5 @@
+<launch>
+  <node pkg="rosbag" type="play" name="dataset_player"
+        args="$(find intel_dataset)/intel_lab.bag --clock"/>
+</launch>
+
